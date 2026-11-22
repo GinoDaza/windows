@@ -75,6 +75,7 @@ alias cdw="cd /mnt/c/Users/$WIN_USER"
 alias cdwd="cd /mnt/c/Users/$WIN_USER/Desktop"
 alias rm='trash'
 alias bat='batcat'
+alias claude-n='CLAUDE_NOTIFY=1 claude'  # Claude session with Windows notification (see wsl/claude/notify.sh)
 
 cdl() {
   cd "${1:-.}" && ls

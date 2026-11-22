@@ -31,6 +31,22 @@ mkdir -p "$HOME/.config/nvim"
 cp "$REPO/wsl/nvim/init.lua" "$HOME/.config/nvim/init.lua"
 cp "$REPO/wsl/bashrc" "$HOME/.bashrc"
 
+echo "==> Claude Code notification hook"
+mkdir -p "$HOME/.claude"
+cp "$REPO/wsl/claude/notify.sh" "$HOME/.claude/notify.sh"
+chmod +x "$HOME/.claude/notify.sh"
+python3 - <<'PY'
+import json, os
+p = os.path.expanduser("~/.claude/settings.json")
+cfg = json.load(open(p)) if os.path.exists(p) else {}
+cmd = "~/.claude/notify.sh"
+stop = cfg.setdefault("hooks", {}).setdefault("Stop", [])
+if not any(h.get("command") == cmd for g in stop for h in g.get("hooks", [])):
+    stop.append({"hooks": [{"type": "command", "command": cmd}]})
+    json.dump(cfg, open(p, "w"), indent=2)
+    open(p, "a").write("\n")
+PY
+
 echo "==> Windows username (hardcoded into ~/.bashrc)"
 WIN_USER="$(cmd.exe /c 'echo %USERNAME%' 2>/dev/null | tr -d '\r\n' || true)"
 if [ -z "$WIN_USER" ] || [ ! -d "/mnt/c/Users/$WIN_USER" ]; then
