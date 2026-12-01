@@ -1,6 +1,7 @@
 # AGENTS.md
 
-Guidance for AI agents working in this Unity project. Details live in `Docs/`.
+Guidance for AI agents working in this Unity project. Details live in `Docs/`. Use it together with the general
+`AGENTS.md` (how I work in any project).
 
 ## Language
 

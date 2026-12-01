@@ -23,8 +23,11 @@ Personal setup for my Windows machine and its WSL Ubuntu: config files, shell se
 │   ├── setup.sh              # configures WSL from this repo
 │   ├── claude/notify.sh      # Claude Code Stop hook: Windows notification (only with claude-n)
 │   └── nvim/init.lua         # Neovim config
-├── unity/
-│   └── AGENTS.md             # generic agent workflow for any Unity game (copy into new projects)
+├── agents/                   # how I work with AI agents (copy into new projects)
+│   ├── AGENTS.md             # base for any repo: how I work, mindset, research, git, sessions
+│   ├── skills/               # any project: planning, research, tests, audits, orchestration
+│   ├── web/                  # web apps: day-one checklist, backend and frontend workflows
+│   └── unity/AGENTS.md       # Unity games
 ├── games/
 │   ├── left4dead2/           # Left 4 Dead 2 autoexec and Steam launch options
 │   └── warcraft3/            # Warcraft 3 custom hotkeys
