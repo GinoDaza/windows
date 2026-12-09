@@ -9,9 +9,19 @@ echo "==> apt packages"
 sudo apt update
 sudo apt upgrade -y
 sudo apt install -y \
-  trash-cli tree bat htop unzip ffmpeg poppler-utils \
+  trash-cli tree eza bat htop unzip ffmpeg poppler-utils \
   neovim chafa nodejs npm build-essential \
-  openjdk-25-jdk docker.io docker-compose-v2
+  openjdk-25-jdk docker.io docker-compose-v2 \
+  gh python3.14-venv python3.14-dev
+
+echo "==> cloudflared (Cloudflare apt repo)"
+if ! command -v cloudflared >/dev/null 2>&1; then
+  sudo mkdir -p --mode=0755 /usr/share/keyrings
+  curl -fsSL https://pkg.cloudflare.com/cloudflare-public-v2.gpg | sudo tee /usr/share/keyrings/cloudflare-public-v2.gpg >/dev/null
+  echo 'deb [signed-by=/usr/share/keyrings/cloudflare-public-v2.gpg] https://pkg.cloudflare.com/cloudflared any main' | sudo tee /etc/apt/sources.list.d/cloudflared.list >/dev/null
+  sudo apt update
+  sudo apt install -y cloudflared
+fi
 
 echo "==> Rust (rustup)"
 if ! command -v rustup >/dev/null 2>&1; then

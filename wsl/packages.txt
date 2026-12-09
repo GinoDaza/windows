@@ -8,6 +8,9 @@ sudo apt install trash-cli
 # tree (show directories as a tree)
 sudo apt install tree
 
+# eza (modern ls with colors and icons)
+sudo apt install eza
+
 # bat (cat with syntax highlighting)
 sudo apt install bat
 
@@ -38,8 +41,20 @@ sudo apt install build-essential
 # java (JDK 25: compiler and runtime)
 sudo apt install openjdk-25-jdk
 
+# gh (GitHub CLI)
+sudo apt install gh
+
+# python venv and headers (virtual environments and building pip packages)
+sudo apt install python3.14-venv python3.14-dev
+
 # docker (containers and compose)
 sudo apt install docker.io docker-compose-v2
 
 # rust (rustup: Rust compiler and cargo installer)
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# cloudflared (Cloudflare Tunnel; quick temporary tunnel: cloudflared tunnel --url http://localhost:8080)
+sudo mkdir -p --mode=0755 /usr/share/keyrings
+curl -fsSL https://pkg.cloudflare.com/cloudflare-public-v2.gpg | sudo tee /usr/share/keyrings/cloudflare-public-v2.gpg >/dev/null
+echo 'deb [signed-by=/usr/share/keyrings/cloudflare-public-v2.gpg] https://pkg.cloudflare.com/cloudflared any main' | sudo tee /etc/apt/sources.list.d/cloudflared.list
+sudo apt update && sudo apt install cloudflared
