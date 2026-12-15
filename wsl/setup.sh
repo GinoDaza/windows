@@ -38,7 +38,7 @@ fi
 
 echo "==> Shell and Neovim config"
 mkdir -p "$HOME/.config/nvim"
-cp "$REPO/wsl/nvim/init.lua" "$HOME/.config/nvim/init.lua"
+cp -r "$REPO/wsl/nvim/." "$HOME/.config/nvim/"
 cp "$REPO/wsl/bashrc" "$HOME/.bashrc"
 
 echo "==> Claude Code notification hook"

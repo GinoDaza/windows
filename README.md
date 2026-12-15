@@ -22,7 +22,7 @@ Personal setup for my Windows machine and its WSL Ubuntu: config files, shell se
 │   ├── packages.txt          # apt and rustup installs
 │   ├── setup.sh              # configures WSL from this repo
 │   ├── claude/notify.sh      # Claude Code Stop hook: Windows notification (only with claude-n)
-│   └── nvim/init.lua         # Neovim config
+│   └── nvim/                 # Neovim config (init.lua + lua/config/)
 ├── games/
 │   ├── left4dead2/           # Left 4 Dead 2 autoexec and Steam launch options
 │   └── warcraft3/            # Warcraft 3 custom hotkeys
